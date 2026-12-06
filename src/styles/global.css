@@ -1,23 +1,42 @@
-* {
+/* Box sizing reset */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+/* Document defaults */
 html {
   font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
   color: var(--color-text-primary);
-  background: var(--color-cream);
+  background-color: var(--color-cream);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Page defaults */
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  line-height: var(--line-height-base);
 }
 
+/* Heading defaults */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Form controls inherit the application's typography */
 button,
 input,
 textarea,
@@ -25,15 +44,49 @@ select {
   font: inherit;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+/* Interactive elements */
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 a {
   color: inherit;
 }
 
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* React application root */
 #root {
   min-height: 100vh;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
